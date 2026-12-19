@@ -1,13 +1,12 @@
 import { IsIn, IsNotEmpty, IsString } from "class-validator";
 
 export class CreateTaskDto {
-    @IsString()
-    @IsNotEmpty()
+   @IsString()
+   @IsNotEmpty()
    title: string;
    @IsString()
-    @IsNotEmpty()
+   @IsNotEmpty()
    description: string; 
-
    @IsIn([true, false])
    isCompleted: true | false;
 }

@@ -1,41 +1,52 @@
 import { Injectable } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto.js';
+import { FilterTasksQueryDtoTs } from './dto/filter-tasks-query.dto.ts.js';
+import { Task } from './task.interface.js';
 
 @Injectable()
 export class TasksService {
-    private readonly tasks:any = [
+    private readonly tasks:Task[] = [
         {
             id: 1,
-            title: 'Tsak 1',
+            title: 'Task 1',
             description: 'Task 1 description',
-            isCompleted: false
+            isCompleted: false,
+            createdAt: new Date()
         },
         {
             id: 2, 
             title: 'Task 2',
             description: 'Description for task 2',
-            isCompleted: true
+            isCompleted: true,
+            createdAt: new Date()
         },
         {
             id: 3, 
             title: 'Task 3',
             description: 'Description for task 3',
-            isCompeled: false
+            isCompleted: false,
+            createdAt: new Date()
         },
     ]
-    findAll(isCompleted?:string, title?:string){
+    findAll(filters: FilterTasksQueryDtoTs){
+        const {isCompleted, title} = filters
         const tasks = this.tasks
 
-        if(isCompleted === 'true'){
+        if(isCompleted === true){
             return tasks.filter((task: any) => task.isCompleted === true)
         }
-        if(isCompleted === 'false'){
+        if(isCompleted === false){
             return tasks.filter((task:any) => task.isCompleted === false)
         }
         if(title){
             return tasks.filter((task:any) => task.title.includes(title))
         }
         return this.tasks
+    }
+
+    findOne(id: string){
+        const task = this.tasks.find((task: any) => task.id === id)
+        return task
     }
 
     create (createTaskDto: CreateTaskDto){
@@ -46,5 +57,14 @@ export class TasksService {
         }
         this.tasks.push(newTask)
         return newTask
+    }
+
+    remove(id: string){
+        const taskIndex = this.tasks.findIndex((task: any) => task.id === id)
+        if(taskIndex === -1){
+            return null 
+        }
+        return this.tasks.splice(taskIndex, 1)[0]
+
     }
 }
