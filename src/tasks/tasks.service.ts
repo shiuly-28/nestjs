@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto.js';
 import { FilterTasksQueryDtoTs } from './dto/filter-tasks-query.dto.ts.js';
 import { Task } from './task.interface.js';
+import { UpdateTaskDto } from './dto/update-task.dto.js';
 
 @Injectable()
 export class TasksService {
@@ -65,6 +66,13 @@ export class TasksService {
             return null 
         }
         return this.tasks.splice(taskIndex, 1)[0]
-
+    }
+    update(id: string, updateTaskDto: UpdateTaskDto){
+        const task = this.findOne(id)
+        if(!task){
+            return null
+        }
+        Object.assign(task, updateTaskDto)
+        return task
     }
 }

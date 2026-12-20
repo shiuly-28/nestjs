@@ -1,5 +1,4 @@
-import { IsBoolean, IsIn, IsString } from "class-validator";
-import { IsOptional } from "class-validator/types/decorator/common/IsOptional.js";
+import { IsBoolean, IsIn, IsString, IsOptional } from "class-validator";
 
 export class UpdateTaskDto {
     @IsOptional()
